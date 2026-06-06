@@ -10,6 +10,7 @@ class FirstScreen extends GetView<FirstScreenController> {
   @override
   Widget build(BuildContext context) {
     double height = MediaQuery.of(context).size.height;
+    double width = MediaQuery.of(context).size.width;
 
     return Scaffold(
       body: Container(
@@ -25,6 +26,24 @@ class FirstScreen extends GetView<FirstScreenController> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
+                Container(
+                  width: width * 0.3,
+                  height: width * 0.3,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.white.withValues(alpha: 0.5),
+                    border: Border.all(
+                      color: Colors.black.withValues(alpha: 0.1),
+                      width: 1,
+                    ),
+                  ),
+                  child: Icon(
+                    Icons.person_add_alt_1_rounded,
+                    size: width * 0.12,
+                    color: Colors.white,
+                  ),
+                ),
+                SizedBox(height: height * 0.05),
                 TextFieldWidget(
                   controller: controller.nameController,
                   hintText: 'Name',
